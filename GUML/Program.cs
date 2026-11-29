@@ -305,6 +305,7 @@ void PatchMods(UndertaleData data, string gamePath, string[] modDirs, bool dryRu
         // 先为当前模组实例化所有修补器，并统一检测是否至少存在一种可处理资源。
         var fontReplacer = new FontReplacer(data, modDir);
         var strReplacer = new StringReplacer(data, modDir);
+        var findReplacer = new FindReplacer(data, modDir);
         var spriteReplacer = new SpriteReplacer(data, modDir);
         var audioReplacer = new AudioReplacer(data, gamePath, modDir);
         var shaderReplacer = new ShaderReplacer(data, modDir);
@@ -314,6 +315,7 @@ void PatchMods(UndertaleData data, string gamePath, string[] modDirs, bool dryRu
         var hasAnyPatchResource =
             fontReplacer.Exist()
             || strReplacer.Exist()
+            || findReplacer.Exist()
             || spriteReplacer.Exist()
             || audioReplacer.Exist()
             || shaderReplacer.Exist()
@@ -356,6 +358,20 @@ void PatchMods(UndertaleData data, string gamePath, string[] modDirs, bool dryRu
             "文本修补完成。",
             "Strings patched.",
             strReplacer.Execute
+        );
+
+        // 子串查找替换修补（findreplace.json）。
+        HandlePatch(
+            findReplacer.Exist(),
+            "正在执行查找替换...",
+            "Applying find and replace...",
+            "未检测到 findreplace.json 资源，已跳过。",
+            "No findreplace.json resource found, skipped.",
+            "[dry-run] 已检测到 findreplace.json 资源，将执行查找替换。",
+            "[dry-run] findreplace.json resource detected, would apply find and replace.",
+            "查找替换完成。",
+            "Find and replace applied.",
+            findReplacer.Execute
         );
 
         // 图片资源修补（sprites）。

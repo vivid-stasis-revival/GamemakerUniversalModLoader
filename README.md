@@ -14,6 +14,11 @@
 
 对于 /raw 中的文件：会用同名文件替换游戏目录中的对应文件。
 
+关于 findreplace.json：对游戏内所有字符串做子串查找替换（区别于 /excel 的整串精确匹配）。该文件为一个数组，每项包含：
+1. Find：要查找的子串；Find 为空的项会被跳过。
+2. Replace：替换后的文本。
+多条规则按顺序链式执行（后一条作用在前一条的结果上），匹配区分大小写。此步骤在 /excel 文本替换之后、代码修补之前执行。
+
 关于 codepatches.json：
 1. Entry：代码条目名称。
 2. Find：仅在 Type 为 0 或 1 时使用。
@@ -31,6 +36,11 @@
 For each *.xlsx in /excel: column A must be the original text, and column B must be the modified text.
 
 For files in /raw: every file with the same name in the game folder will be replaced.
+
+For findreplace.json: performs substring find-and-replace across every string in the game (unlike /excel, which matches whole strings exactly). The file is an array; each item contains:
+1. Find: the substring to search for; items with an empty Find are skipped.
+2. Replace: the replacement text.
+Multiple rules run in order and chain (each rule applies to the previous rule's result), and matching is case-sensitive. This step runs after /excel string replacement and before code patching.
 
 For codepatches.json:
 1. Entry: name of the code entry.

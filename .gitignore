@@ -1,4 +1,5 @@
 .fleet
+.idea
 bin/
 obj/
 
